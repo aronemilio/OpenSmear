@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .pytest_cache/
 /opensmear
+/dist/
 
 # Datos e imágenes (no subir al repo)
 data/raw/

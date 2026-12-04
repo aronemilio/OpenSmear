@@ -1,8 +1,12 @@
 # Arquitectura — OpenSmear
 
-## Flujo del pipeline
+## Estado implementado
 
-1. **Ingesta y partición (`src/data/`)**: carga de imágenes de frotis sanguíneos, aumentos propios de microscopía óptica (rotación 90°/180°/270°, flips, variación leve de tinción) y partición agrupada por `slide_id` / `patient_id` para evitar *data leakage*.
-2. **Modelado y entrenamiento (`src/models/`)**: entrenamiento reproducible en PyTorch gobernado por archivos YAML en `configs/`.
-3. **Evaluación (`src/eval/`)**: métricas de clasificación/detección (Recall, F1, mAP, matriz de confusión) e interpretabilidad visual.
-4. **Interfaz MVP (`app/`)**: visualización lado a lado (original vs. anotada), conteos celulares y nivel de confianza por detección.
+1. **Web (`cmd/opensmear/`, `web/`):** servidor Go que entrega el visor y recibe una imagen para calcular métricas exploratorias de calidad óptica. No identifica células ni enfermedades.
+2. **Datos (`src/data/splitter.py`):** función de partición agrupada; `src/models/train.py` puede generar manifiestos a partir de un CSV con identificador de grupo.
+3. **Modelo (`src/models/train.py`):** inicializa ResNet-18 y exporta ONNX. Todavía no ejecuta épocas de entrenamiento ni produce pesos validados.
+4. **Evaluación (`src/eval/metrics.py`):** utilidades de métricas disponibles; no hay resultados de un modelo entrenado.
+
+## Flujo objetivo del MVP de investigación
+
+Dataset documentado → manifiesto con etiqueta y grupo disponible → particiones reproducibles → entrenamiento real → evaluación por clase → revisión visual de ejemplos. Los resultados del modelo solo deben aparecer en el visor cuando exista una inferencia conectada y validada.

@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenSmear Explorador Local Offline
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/opensmear
+ExecStart=/opt/opensmear/opensmear
+Environment=PORT=8080
+Restart=on-failure
+RestartSec=3
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
