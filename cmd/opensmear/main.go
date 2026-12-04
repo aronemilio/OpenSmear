@@ -1,20 +1,18 @@
 package main
 
 import (
-	"embed"
 	"html/template"
 	"log"
 	"net/http"
 	"os"
+
+	"opensmear/web"
 )
 
-//go:embed web/templates/index.html web/static/*
-var assets embed.FS
-
 func main() {
-	page := template.Must(template.ParseFS(assets, "web/templates/index.html"))
+	page := template.Must(template.ParseFS(web.Assets, "templates/index.html"))
 	mux := http.NewServeMux()
-	mux.Handle("/static/", http.FileServer(http.FS(assets)))
+	mux.Handle("/static/", http.FileServer(http.FS(web.Assets)))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" { http.NotFound(w, r); return }
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
