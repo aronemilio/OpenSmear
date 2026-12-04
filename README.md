@@ -1,1 +1,44 @@
 # OpenSmear
+
+Pipeline modular y reproducible de visión por computadora para análisis de imágenes de microscopía óptica en frotis sanguíneos usando datasets públicos. Desarrollado como prototipo de código abierto para el **Machine Learning for Microscopy Hackathon 3** (15–17 de diciembre de 2026).
+
+> **Aviso de alcance científico y clínico:** Este proyecto es un prototipo de investigación y aprendizaje; **no constituye una herramienta de diagnóstico médico**. En microscopía óptica estándar no es posible observar directamente el virus del dengue (~40–50 nm); cualquier análisis orientado a dengue en frotis sanguíneos se limita a marcadores celulares indirectos (como conteo o morfología celular) bajo evaluación exploratoria.
+
+---
+
+## Objetivos del proyecto
+
+1. Construir una plantilla reproducible de entrenamiento y evaluación para microscopía óptica en PyTorch.
+2. Prevenir la fuga de datos (*data leakage*) mediante partición agrupada por lámina o paciente (`train / val / test`).
+3. Proveer una interfaz ligera de inferencia visual (original vs. anotada, conteos y nivel de confianza por detección).
+
+---
+
+## Estructura del repositorio
+
+```text
+.
+├── app/                 # Interfaz web del MVP (Streamlit / Gradio)
+├── configs/             # Configuraciones reproducibles en YAML (semillas, hiperparámetros)
+├── data/                # Scripts de descarga y partición (no subir imágenes al repo)
+├── docs/                # Documentación técnica y de diseño (ARCHITECTURE.md, DESIGN.md)
+├── src/
+│   ├── data/            # Carga de imágenes, aumentos de microscopía y splitter sin leakage
+│   ├── models/          # Definición de modelos y entrenamiento
+│   └── eval/            # Métricas (Recall, F1, mAP, matriz de confusión) e interpretabilidad
+├── tests/               # Pruebas unitarias básicas del pipeline
+├── requirements.txt     # Dependencias de Python
+├── LICENSE              # Licencia de código abierto del repositorio
+└── README.md
+```
+
+---
+
+## Inicio rápido
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+```
