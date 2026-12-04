@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916"><title>OpenSmear — Explorador</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <aside class="rail"><div class="brand-mark">O<span>·</span></div><div class="rail-icon active" title="Explorador">⌕</div><div class="rail-icon" title="Colección">▤</div><div class="rail-bottom">OS</div></aside>
+  <main class="shell">
+    <header class="topbar"><div class="crumb">OPEN SMEAR <span>/</span> <b>EXPLORADOR</b></div><div class="top-meta"><span class="status-dot"></span> ESPACIO DE INVESTIGACIÓN <span class="avatar">R</span></div></header>
+    <section class="intro"><div><p class="eyebrow">MICROSCOPÍA · VISUALIZADOR DE MUESTRAS</p><h1>Explora tu muestra<span>.</span></h1><p class="subhead">Carga una imagen de frotis y prepara el espacio para su revisión visual.</p></div><button class="quiet-button" id="clearButton">↺ <span>Reiniciar vista</span></button></section>
+    <section class="workspace">
+      <div class="viewer-card">
+        <div class="viewer-head"><div><span class="section-kicker">VISOR DE IMAGEN</span><span class="image-name" id="imageName">Sin muestra cargada</span></div><div class="viewer-actions"><button id="fitButton" aria-label="Ajustar imagen">⤢</button><button id="zoomOut" aria-label="Reducir">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="Ampliar">+</button></div></div>
+        <div class="viewport" id="dropZone"><div class="empty-state" id="emptyState"><div class="upload-icon">＋</div><h2>Tu campo de observación</h2><p>Arrastra una imagen aquí o selecciónala desde tu equipo.</p><label class="primary-button">Seleccionar imagen<input id="fileInput" type="file" accept="image/png,image/jpeg,image/tiff,image/webp"></label><span class="file-hint">PNG, JPG, TIFF · Se procesa localmente en el navegador</span></div><img id="sampleImage" alt="Imagen de muestra" hidden><div class="image-overlay" id="imageOverlay" hidden><span>VISTA DE MUESTRA</span><span id="dimensions"></span></div></div>
+        <div class="viewer-foot"><span><i class="legend-dot"></i> Imagen original</span><span id="viewerMessage">Esperando una imagen</span></div>
+      </div>
+      <aside class="details">
+        <div class="panel"><div class="panel-title"><span class="section-kicker">FICHA DE MUESTRA</span><span class="tag">BORRADOR</span></div><label class="field-label" for="sampleLabel">Nombre de referencia</label><input id="sampleLabel" class="text-field" value="Muestra sin título" maxlength="80"><div class="divider"></div><div class="meta-row"><span>Archivo</span><b id="fileMeta">—</b></div><div class="meta-row"><span>Dimensiones</span><b id="sizeMeta">—</b></div><div class="meta-row"><span>Formato</span><b id="formatMeta">—</b></div></div>
+        <div class="panel results-panel"><div class="panel-title"><span class="section-kicker">ANÁLISIS</span><span class="pending">● Pendiente</span></div><div class="result-empty"><span class="spark">✳</span><p>Los resultados aparecerán aquí cuando conectes un modelo de análisis.</p></div><button class="disabled-button" disabled>Iniciar análisis <span>→</span></button></div>
+        <div class="note"><span>i</span><p>Este espacio es para exploración de investigación. No genera resultados diagnósticos.</p></div>
+      </aside>
+    </section>
+    <footer>OPEN SMEAR <span>·</span> PROTOTIPO DE INVESTIGACIÓN <span class="footer-right">Construido para explorar, documentar y aprender.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body></html>

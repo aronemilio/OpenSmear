@@ -14,11 +14,22 @@ Pipeline modular y reproducible de visión por computadora para análisis de im�
 
 ---
 
+## Interfaz web independiente
+
+La interfaz de exploración funciona como una aplicación Go independiente y no requiere instalar dependencias externas:
+
+```bash
+go run ./cmd/opensmear
+```
+
+Abre `http://localhost:8080`. Permite cargar una imagen localmente, ampliarla/reducirla y revisar sus metadatos; el análisis está indicado como pendiente hasta conectar un modelo. También puedes definir `PORT` para cambiar el puerto.
+
 ## Estructura del repositorio
 
 ```text
 .
-├── app/                 # Interfaz web del MVP (Streamlit / Gradio)
+├── cmd/opensmear/       # Servidor web Go
+├── web/                 # Plantilla HTML, CSS y JavaScript del frontend
 ├── configs/             # Configuraciones reproducibles en YAML (semillas, hiperparámetros)
 ├── data/                # Scripts de descarga y partición (no subir imágenes al repo)
 ├── docs/                # Documentación técnica y de diseño (ARCHITECTURE.md, DESIGN.md)
